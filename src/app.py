@@ -558,7 +558,9 @@ else:
 
         else:
             for i in range(0, args.batch_count):
-                context.generate_text_to_image(
+                images = context.generate_text_to_image(
                     settings=config,
                     device=DEVICE,
                 )
+                for saved in context.save_images(images, config) or []:
+                    print(f"Saved image: {saved}")
